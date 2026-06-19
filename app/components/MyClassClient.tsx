@@ -41,9 +41,9 @@ function MyResourceBadge({ type }: { type: ResourceType }) {
     "어휘리스트": <svg viewBox="0 0 18 18" className="w-5 h-5 shrink-0"><rect x="1.5" y="1.5" width="15" height="15" rx="2" fill="#f0fdf4" stroke="#22c55e" strokeWidth="1.3"/><path d="M4 5.5h10M4 9h10M4 12.5h6" stroke="#22c55e" strokeWidth="1.2" strokeLinecap="round" fill="none"/><circle cx="14" cy="12.5" r="2.5" fill="#22c55e"/><path d="M13 12.5l.8.8 1.5-1.5" stroke="white" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" fill="none"/></svg>,
   };
   return (
-    <span className="flex items-center gap-2 text-xs text-slate-600 font-medium">
+    <span className="flex items-center gap-1.5 sm:gap-2 text-xs text-slate-600 font-medium">
       {icons[type]}
-      {type}
+      <span className="hidden sm:inline">{type}</span>
     </span>
   );
 }
@@ -494,10 +494,10 @@ export default function MyClassClient() {
   return (
     <>
     <div className="min-h-[calc(100vh-64px)] bg-slate-50">
-    <div className="max-w-[1280px] mx-auto flex min-h-[calc(100vh-64px)]">
+    <div className="max-w-[1280px] mx-auto flex flex-col sm:flex-row min-h-[calc(100vh-64px)]">
 
       {/* ── 왼쪽 사이드바 ── */}
-      <aside className="w-60 shrink-0 bg-white border-r border-slate-200 flex flex-col sticky top-0 h-[calc(100vh-64px)] overflow-y-auto">
+      <aside className="hidden sm:flex sm:flex-col w-60 shrink-0 bg-white border-r border-slate-200 sticky top-0 sm:h-[calc(100vh-64px)] overflow-y-auto">
         {/* 헤더 */}
         <div className="px-6 pt-7 pb-5">
           <div className="flex items-center gap-2.5 mb-6">
@@ -637,13 +637,47 @@ export default function MyClassClient() {
       </aside>
 
       {/* ── 메인 콘텐츠 ── */}
-      <main className="flex-1 min-w-0 py-9 px-8">
+      <main className="flex-1 min-w-0 py-4 px-4 sm:py-9 sm:px-8">
         <div>
 
+        {/* 모바일 교재 선택 */}
+        <div className="sm:hidden mb-4 bg-white rounded-xl border border-slate-200 p-3 shadow-sm">
+          <div className="flex items-center gap-2 mb-2.5">
+            <span className="text-sm font-bold text-slate-700">📚 내 교재</span>
+            <Link href="/textbooks" className="ml-auto flex items-center gap-1 text-xs text-blue-600 font-semibold">
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
+              </svg>
+              교재 추가
+            </Link>
+          </div>
+          {myBookIds.length === 0 ? (
+            <p className="text-xs text-slate-400">담은 교재가 없습니다. 교재 페이지에서 추가하세요.</p>
+          ) : (
+            <div className="flex gap-2 overflow-x-auto pb-1">
+              {myBookIds.map((id) => {
+                const b = BOOK_CATALOG[id] ?? BOOK_DB[id];
+                if (!b) return null;
+                return (
+                  <button key={id} onClick={() => setSelectedId(id)}
+                    className={`flex-shrink-0 flex flex-col items-center gap-1 p-2 rounded-xl border transition-all ${selectedId === id ? "border-blue-500 bg-blue-50" : "border-slate-200 bg-slate-50"}`}
+                  >
+                    {b.image
+                      ? <img src={b.image} alt={b.title} className="w-10 h-14 object-cover rounded-lg shadow-sm border border-slate-100" />
+                      : <div className="w-10 h-14 bg-blue-50 rounded-lg flex items-center justify-center text-lg">{b.emoji}</div>
+                    }
+                    <span className={`text-[9px] font-semibold w-12 text-center line-clamp-2 leading-tight ${selectedId === id ? "text-blue-700" : "text-slate-600"}`}>{b.title}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
         {/* 페이지 타이틀 */}
-        <div className="mb-7">
-          <h1 className="text-3xl font-black text-slate-800">마이클래스</h1>
-          <p className="text-slate-500 text-base mt-1">교재를 담으면 기능을 바로 이용할 수 있어요.</p>
+        <div className="mb-5 sm:mb-7">
+          <h1 className="text-2xl sm:text-3xl font-black text-slate-800">마이클래스</h1>
+          <p className="text-slate-500 text-sm sm:text-base mt-1">교재를 담으면 기능을 바로 이용할 수 있어요.</p>
         </div>
 
         {/* 빈 상태 */}
@@ -662,19 +696,19 @@ export default function MyClassClient() {
         {book && (<>
 
         {/* ── 교재 카드 ── */}
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-7 mb-5">
-          <div className="flex gap-7">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-7 mb-4 sm:mb-5">
+          <div className="flex gap-4 sm:gap-7">
 
             {/* 표지 */}
-            <div className="shrink-0 w-40">
+            <div className="shrink-0 w-20 sm:w-40">
               {book.image ? (
                 <img
                   src={book.image}
                   alt={book.title}
-                  className="w-40 h-52 object-cover rounded-xl shadow-md border border-slate-100"
+                  className="w-20 h-28 sm:w-40 sm:h-52 object-cover rounded-xl shadow-md border border-slate-100"
                 />
               ) : (
-                <div className="w-40 h-52 bg-gradient-to-br from-blue-100 to-indigo-200 rounded-xl flex items-center justify-center text-6xl shadow-md">
+                <div className="w-20 h-28 sm:w-40 sm:h-52 bg-gradient-to-br from-blue-100 to-indigo-200 rounded-xl flex items-center justify-center text-4xl sm:text-6xl shadow-md">
                   {book.emoji}
                 </div>
               )}
@@ -683,8 +717,8 @@ export default function MyClassClient() {
             {/* 정보 + 버튼 + 서비스 */}
             <div className="flex-1 min-w-0">
               {/* 교재명 + 저자 */}
-              <h2 className="font-black text-slate-800 text-xl leading-tight">{book.title}</h2>
-              <p className="text-base text-slate-500 mt-0.5 mb-4">{book.author}</p>
+              <h2 className="font-black text-slate-800 text-base sm:text-xl leading-tight">{book.title}</h2>
+              <p className="text-sm sm:text-base text-slate-500 mt-0.5 mb-3 sm:mb-4">{book.author}</p>
 
               {/* 자료 아이콘 */}
               <div className="flex flex-wrap gap-x-5 gap-y-2 mb-5">
@@ -742,32 +776,32 @@ export default function MyClassClient() {
           <div className="flex">
             <button
               onClick={() => setTocTab("download")}
-              className={`flex-1 py-4 text-sm font-bold transition-colors border-r border-slate-200 flex items-center justify-center gap-2 ${
+              className={`flex-1 py-3 sm:py-4 text-[11px] sm:text-sm font-bold transition-colors border-r border-slate-200 flex items-center justify-center gap-1 sm:gap-2 ${
                 tocTab === "download" ? "bg-teal-500 text-white" : "bg-white text-slate-500 hover:bg-slate-50"
               }`}
             >
               {tocTab === "download" && (
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                 </svg>
               )}
-              선생님용 자료 다운로드
+              <span className="hidden sm:inline">선생님용 </span>자료 다운로드
             </button>
             <button
               onClick={() => setTocTab("lesson")}
-              className={`flex-1 py-4 text-sm font-bold transition-colors border-r border-slate-200 ${
+              className={`flex-1 py-3 sm:py-4 text-[11px] sm:text-sm font-bold transition-colors border-r border-slate-200 ${
                 tocTab === "lesson" ? "bg-[#1B3A6B] text-white" : "bg-white text-slate-500 hover:bg-slate-50"
               }`}
             >
-              단원별 수업하기
+              <span className="hidden sm:inline">단원별 </span>수업하기
             </button>
             <button
               onClick={() => setTocTab("class")}
-              className={`flex-1 py-4 text-sm font-bold transition-colors ${
+              className={`flex-1 py-3 sm:py-4 text-[11px] sm:text-sm font-bold transition-colors ${
                 tocTab === "class" ? "bg-[#1B3A6B] text-white" : "bg-white text-slate-500 hover:bg-slate-50"
               }`}
             >
-              학급·학생관리
+              학급관리
             </button>
           </div>
 
@@ -778,11 +812,11 @@ export default function MyClassClient() {
                 const isOpen = expandedLessons.has(i);
                 return (
                   <li key={i}>
-                    <div className={`flex items-center gap-4 px-5 py-3.5 ${isOpen ? "bg-slate-50" : "bg-white hover:bg-slate-50"} transition-colors`}>
-                      <span className="w-8 h-8 rounded-full bg-[#1B3A6B] text-white flex items-center justify-center text-xs font-black shrink-0">
+                    <div className={`flex items-center gap-2 sm:gap-4 px-3 sm:px-5 py-3 sm:py-3.5 ${isOpen ? "bg-slate-50" : "bg-white hover:bg-slate-50"} transition-colors`}>
+                      <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#1B3A6B] text-white flex items-center justify-center text-xs font-black shrink-0">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="flex-1 text-base font-bold text-slate-800 truncate">{lesson.title}</span>
+                      <span className="flex-1 text-sm sm:text-base font-bold text-slate-800 truncate">{lesson.title}</span>
                       <div className="flex items-center gap-2 shrink-0">
                         <button
                           onClick={() => toggleLesson(i)}
@@ -799,17 +833,17 @@ export default function MyClassClient() {
                     {isOpen && (
                       <ul className="bg-slate-50/70 border-t border-slate-100">
                         {lesson.subItems.map((sub, j) => (
-                          <li key={j} className="flex items-center gap-4 pl-10 pr-5 py-3 border-b border-slate-100 last:border-0 hover:bg-blue-50/40 transition-colors group">
+                          <li key={j} className="flex items-center gap-2 sm:gap-4 pl-5 sm:pl-10 pr-3 sm:pr-5 py-3 border-b border-slate-100 last:border-0 hover:bg-blue-50/40 transition-colors group">
                             <div className="w-px h-8 bg-slate-300 shrink-0 rounded-full" />
                             <div className="flex-1 min-w-0">
-                              <span className="text-sm font-semibold text-slate-700 group-hover:text-slate-900 block truncate">{sub.label}</span>
-                              <span className="text-xs text-slate-400">{sub.pages}</span>
+                              <span className="text-xs sm:text-sm font-semibold text-slate-700 group-hover:text-slate-900 block truncate">{sub.label}</span>
+                              <span className="text-[10px] sm:text-xs text-slate-400">{sub.pages}</span>
                             </div>
                             <button
                               onClick={() => setLessonPreviewPopup(true)}
-                              className="flex items-center gap-2 px-5 py-2.5 bg-teal-500 hover:bg-teal-600 text-white text-sm font-bold rounded-xl transition-colors shadow-sm whitespace-nowrap mr-2"
+                              className="flex items-center gap-1 sm:gap-2 px-2.5 sm:px-5 py-1.5 sm:py-2.5 bg-teal-500 hover:bg-teal-600 text-white text-[11px] sm:text-sm font-bold rounded-xl transition-colors shadow-sm whitespace-nowrap"
                             >
-                              <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                               </svg>
                               수업안 만들기
@@ -828,7 +862,7 @@ export default function MyClassClient() {
           {tocTab === "download" && (
             <div className="bg-white">
               {/* 분류 필터 */}
-              <div className="flex items-center gap-2 px-6 py-2 border-b border-slate-100">
+              <div className="flex items-center gap-2 px-4 sm:px-6 py-2 border-b border-slate-100">
                 <span className="text-xs font-bold text-slate-700 w-10 shrink-0">분류</span>
                 <div className="flex gap-1">
                   {(["전체","평가용","수업용"] as const).map(c => (
@@ -841,7 +875,7 @@ export default function MyClassClient() {
               </div>
 
               {/* 파일 유형 필터 */}
-              <div className="flex items-center gap-2 px-6 py-2 border-b border-slate-100">
+              <div className="flex items-center gap-2 px-4 sm:px-6 py-2 border-b border-slate-100">
                 <span className="text-xs font-bold text-slate-700 whitespace-nowrap shrink-0">파일 유형</span>
                 <div className="flex gap-1.5 flex-nowrap">
                   {[
@@ -861,7 +895,7 @@ export default function MyClassClient() {
 
               {/* 공통자료 섹션 헤더 */}
               <div
-                className="flex items-center justify-between px-6 py-3.5 bg-slate-50 border-b border-slate-200 cursor-pointer select-none"
+                className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-3.5 bg-slate-50 border-b border-slate-200 cursor-pointer select-none"
                 onClick={() => setCommonExpanded(v => !v)}
               >
                 <span className="font-bold text-slate-700">공통자료</span>
@@ -873,7 +907,7 @@ export default function MyClassClient() {
               </div>
 
               {commonExpanded && (
-                <div className="px-6 pt-4 pb-4">
+                <div className="px-4 sm:px-6 pt-4 pb-4">
                   {/* 헤더 행: 전체선택 + 다운로드/스크랩 버튼 */}
                   <div className="flex items-center gap-3 pb-3 mb-1 border-b border-slate-200">
                     <input
@@ -922,7 +956,7 @@ export default function MyClassClient() {
                   {dlFiltered.length === 0 ? (
                     <p className="text-sm text-slate-400 py-4 text-center">해당하는 자료가 없습니다.</p>
                   ) : (
-                    <div className="grid grid-cols-2 gap-x-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-8">
                       {[dlLeft, dlRight].map((col, ci) => (
                         <ul key={ci} className="divide-y divide-slate-100">
                           {col.map(f => {
@@ -980,7 +1014,7 @@ export default function MyClassClient() {
                   <div key={i}>
                     {/* 단원 헤더 */}
                     <div
-                      className="flex items-center justify-between px-6 py-3.5 bg-slate-50 border-b border-slate-200 cursor-pointer select-none"
+                      className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-3.5 bg-slate-50 border-b border-slate-200 cursor-pointer select-none"
                       onClick={() => toggleDlLesson(i)}
                     >
                       <div className="flex items-center gap-3">
@@ -1011,11 +1045,11 @@ export default function MyClassClient() {
                       const uLeft  = unitFiles.filter((_, k) => k % 2 === 0);
                       const uRight = unitFiles.filter((_, k) => k % 2 === 1);
                       return (
-                        <div className="px-6 pt-3 pb-4 bg-white border-b border-slate-100">
+                        <div className="px-4 sm:px-6 pt-3 pb-4 bg-white border-b border-slate-100">
                           {unitFiles.length === 0 ? (
                             <p className="text-sm text-slate-400 py-3 text-center">해당하는 자료가 없습니다.</p>
                           ) : (
-                            <div className="grid grid-cols-2 gap-x-8">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-8">
                               {[uLeft, uRight].map((col, ci) => (
                                 <ul key={ci} className="divide-y divide-slate-100">
                                   {col.map(f => {
@@ -1079,10 +1113,10 @@ export default function MyClassClient() {
               { id: "c2", org: "YBM스마트영어교습소 > 1, 5학년", name: "리딩반", total: 0, groups: 2, from: "2026.06.18", to: "2027.01.29", lessons: 0 },
             ];
             return (
-              <div className="bg-white px-7 py-6">
+              <div className="bg-white px-4 sm:px-7 py-4 sm:py-6">
                 {/* 헤더 */}
-                <div className="flex items-center justify-between mb-5">
-                  <h3 className="text-lg font-black text-slate-800">학급 현황</h3>
+                <div className="flex flex-wrap items-center gap-2 mb-4 sm:mb-5">
+                  <h3 className="text-base sm:text-lg font-black text-slate-800 mr-auto">학급 현황</h3>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setMessagePopup(true)}
@@ -1117,7 +1151,7 @@ export default function MyClassClient() {
                 </div>
 
                 {/* 학급 카드 그리드 */}
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   {classes.map((cls) => (
                     <button
                       key={cls.id}
@@ -1188,7 +1222,7 @@ export default function MyClassClient() {
         {(() => {
           const bookMaterials = materials.filter(m => m.bookId === selectedId);
           return (
-            <div id="book-materials" className="flex gap-4 mt-5 items-stretch">
+            <div id="book-materials" className="flex flex-col sm:flex-row gap-4 mt-4 sm:mt-5">
 
               {/* 내가 만든 자료 */}
               <div className="flex-1 rounded-2xl border border-indigo-200 overflow-hidden shadow-sm">
@@ -1223,7 +1257,7 @@ export default function MyClassClient() {
               </div>
 
               {/* 스크랩 자료 */}
-              <div ref={scrapRef} className="w-64 shrink-0 rounded-2xl border border-indigo-200 overflow-hidden shadow-sm flex flex-col">
+              <div ref={scrapRef} className="w-full sm:w-64 sm:shrink-0 rounded-2xl border border-indigo-200 overflow-hidden shadow-sm flex flex-col">
                 <div className="flex items-center gap-2 px-4 py-3 bg-indigo-600">
                   <svg className="w-4 h-4 text-indigo-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />

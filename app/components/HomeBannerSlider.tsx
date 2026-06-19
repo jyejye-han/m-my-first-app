@@ -54,7 +54,7 @@ export default function HomeBannerSlider() {
 
   return (
     <div
-      className="flex-1 relative overflow-hidden rounded-xl flex flex-col justify-between"
+      className="h-full relative overflow-hidden rounded-xl flex flex-col justify-between"
       style={{ background: slide.grad, transition: "background 0.6s ease" }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -73,14 +73,14 @@ export default function HomeBannerSlider() {
       <div className="absolute bottom-8 right-8 w-2.5 h-2.5 rounded-full bg-white/30 pointer-events-none" />
 
       {/* 콘텐츠 */}
-      <div className="relative z-10 px-8 pt-8 pb-4 flex flex-col gap-2 flex-1 justify-center">
+      <div className="relative z-10 px-5 pt-6 pb-4 sm:px-8 sm:pt-8 flex flex-col gap-2 flex-1 justify-center">
         <span className="inline-flex items-center gap-1.5 bg-white/15 border border-white/25 text-white text-[11px] font-bold px-3 py-1 rounded-full w-fit">
           {slide.badge}
         </span>
-        <h1 className="text-[24px] md:text-[30px] font-black tracking-tight leading-tight text-white">
+        <h1 className="text-[20px] sm:text-[24px] md:text-[30px] font-black tracking-tight leading-tight text-white">
           {slide.title}
         </h1>
-        <p className="text-white/70 text-[13px]">{slide.sub}</p>
+        <p className="text-white/70 text-[12px] sm:text-[13px]">{slide.sub}</p>
         <Link
           href={slide.cta.href}
           className="mt-1 inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold px-4 py-2 rounded-full transition-all w-fit"

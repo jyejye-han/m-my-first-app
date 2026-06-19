@@ -59,12 +59,14 @@ export default function HomePage() {
 
       {/* Hero — 전체 너비 배경 */}
       <section style={{ background: "linear-gradient(135deg, #dbeafe 0%, #e0e7ff 50%, #ede9fe 100%)" }}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex gap-3 min-h-[210px]">
-          {/* 왼쪽: 롤링 배너 슬라이더 */}
-          <HomeBannerSlider />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row gap-3">
+          {/* 배너 슬라이더 */}
+          <div className="w-full sm:flex-1 min-h-[180px] sm:min-h-[210px]">
+            <HomeBannerSlider />
+          </div>
 
-          {/* 오른쪽: 개인화 — 내 교재 */}
-          <div className="flex-1 px-6 py-5 flex flex-col bg-white/80 backdrop-blur-sm rounded-xl border border-white shadow-sm">
+          {/* 내 교재 */}
+          <div className="w-full sm:flex-1 px-4 sm:px-6 py-4 sm:py-5 flex flex-col bg-white/80 backdrop-blur-sm rounded-xl border border-white shadow-sm">
             <HomePersonalSection />
           </div>
         </div>
